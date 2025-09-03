@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة تكاليف الطلاق في تونس - نسخة مضحكة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #d23669;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #d23669;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #a52a58;
+        }
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            border-right: 5px solid #d23669;
+        }
+        .result h2 {
+            color: #d23669;
+            margin-top: 0;
+        }
+        .funny-message {
+            font-style: italic;
+            color: #666;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fff4f8;
+            border-radius: 8px;
+        }
+        .disclaimer {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .highlight {
+            background-color: yellow;
+            padding: 2px 5px;
+            font-weight: bold;
+        }
+        .premium-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffd700, #ffb700);
+            border-radius: 10px;
+            text-align: center;
+        }
+        .premium-section h3 {
+            color: #333;
+            margin-top: 0;
+        }
+        .premium-features {
+            text-align: right;
+            margin: 20px 0;
+        }
+        .premium-features li {
+            margin-bottom: 10px;
+        }
+        .premium-button {
+            background-color: #333;
+            color: #ffd700;
+        }
+        .premium-button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤑 حاسبة تكاليف الطلاق في تونس 🤑</h1>
+        <div class="subtitle">
+            "لأن الطلاق قد يكون أرخص من الاستمرار في الزواج... أحياناً!"
+        </div>
+        
+        <div class="form-group">
+            <label for="salary">راتبك الشهري (دينار تونسي):</label>
+            <input type="number" id="salary" min="0" placeholder="كم تدخل كل شهر؟">
+        </div>
+        
+        <div class="form-group">
+            <label for="kids">عدد الأطفال:</label>
+            <input type="number" id="kids" min="0" max="15" placeholder="كم طفل ستصبح مسؤولا عنهم؟">
+        </div>
+        
+        <div class="form-group">
+            <label for="marriage-years">مدة الزواج (سنوات):</label>
+            <input type="number" id="marriage-years" min="0" max="100" placeholder="كم سنة عشتم سوية؟">
+        </div>
+        
+        <div class="form-group">
+            <label for="wife-job">هل الزوجة تعمل؟</label>
+            <select id="wife-job">
+                <option value="no">لا، لا تعمل</option>
+                <option value="yes">نعم، تعمل</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="house">لمن يملك المنزل؟</label>
+            <select id="house">
+                <option value="husband">أنت</option>
+                <option value="wife">هي</option>
+                <option value="rent">إيجار</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="reason">سبب الطلاق:</label>
+            <select id="reason">
+                <option value="normal">نزاع عادي (ممل)</option>
+                <option value="cooking">الطبخ السيء</option>
+                <option value="snoring">الشخير</option>
+                <option value="mother"> نسيبتي</option>
+                <option value="football">كثرة مشاهدة كرة القدم</option>
+            </select>
+        </div>
+        
+        <button onclick="calculateCost()">احسب تكلفة طلاقك!</button>
+        
+        <div id="result" class="result">
+            <h2>نتيجة الحساب:</h2>
+            <p>التكلفة الشهرية: <span id="monthly-cost">0</span> دينار تونسي</p>
+            <p>التكلفة السنوية: <span id="yearly-cost">0</span> دينار تونسي</p>
+            <p>التكلفة الإجمالية (حتى بلوغ الأطفال): <span id="total-cost">0</span> دينار تونسي</p>
+            
+            <div id="funny-message" class="funny-message"></div>
+        </div>
+        
+        <div class="premium-section">
+            <h3>💎   الباقة المميزة واحصل على ميزات حصرية! 💎 Pack Premium</h3>
+            <div class="premium-features">
+                <ul>
+                    <li>مقارنة تكلفة الطلاق مع تكلفة رحلة إلى دبي!</li>
+                    <li>حاسبة "كم ساعة عمل إضافية تحتاج لتمويل طلاقك"</li>
+                    <li>نصائح عاطفية !</li>
+                    <li>خيار "الاستسلام والعودة إلى زوجتك" مع حساب التكلفة العاطفية!</li>
+                    <li> من تكلف أكثر... زوجتك أم صديقتك؟</li>
+                </ul>
+            </div>
+            <button class="premium-button">اشترك الآن فقط بـ 19.99 دينار (أرخص من طلاقك!)</button>
+            <p style="font-size: 12px; margin-top: 10px;">* الباقة المميزة لا توفر أي ميزات حقيقية، مثل حياتك الزوجية</p>
+        </div>
+        
+        <div class="disclaimer">
+            ⚠️ تنويه: هذه الحاسبة للترفيه فقط وليست استشارة قانونية حقيقية. الاستشارة القانونية الحقيقية تتطلب مراجعة محامٍ مختص.
+        </div>
+    </div>
+
+    <script>
+        function calculateCost() {
+            // Get values from form
+            const salary = parseInt(document.getElementById('salary').value) || 0;
+            const kids = parseInt(document.getElementById('kids').value) || 0;
+            const years = parseInt(document.getElementById('marriage-years').value) || 0;
+            const wifeWorking = document.getElementById('wife-job').value;
+            const house = document.getElementById('house').value;
+            const reason = document.getElementById('reason').value;
+            
+            // Base calculations (not based on real Tunisian law)
+            let baseCost = salary * 0.3; // Base percentage of salary
+            
+            // Adjustments based on factors
+            if (wifeWorking === 'no') baseCost *= 1.5;
+            if (house === 'husband') baseCost += salary * 0.2;
+            
+            // Kids cost
+            const kidsCost = kids * salary * 0.1;
+            
+            // Years multiplier
+            const yearsMultiplier = 1 + (years * 0.05);
+            
+            // Reason adjustments (just for fun)
+            let reasonMultiplier = 1;
+            switch(reason) {
+                case 'cooking': reasonMultiplier = 1.2; break;
+                case 'snoring': reasonMultiplier = 1.1; break;
+                case 'mother': reasonMultiplier = 1.3; break;
+                case 'football': reasonMultiplier = 1.4; break;
+            }
+            
+            // Final calculations
+            const monthlyCost = Math.round((baseCost + kidsCost) * yearsMultiplier * reasonMultiplier);
+            const yearlyCost = monthlyCost * 12;
+            const totalCost = yearlyCost * (18 - Math.min(6, kids)); // Until kids are ~18
+            
+            // Display results
+            document.getElementById('monthly-cost').textContent = monthlyCost.toLocaleString();
+            document.getElementById('yearly-cost').textContent = yearlyCost.toLocaleString();
+            document.getElementById('total-cost').textContent = totalCost.toLocaleString();
+            
+            // Generate funny message
+            let message = "";
+            if (monthlyCost > salary) {
+                message = "يا للهول! تكلفة طلاقك أكثر من راتبك! ربما يجب أن تفكر في الاستشارة الزوجية بدلاً من ذلك.";
+            } else if (kids > 3) {
+                message = "مع " + kids + " أطفال، قد تحتاج إلى عملين إضافيين لتمويل هذا الطلاق!";
+            } else if (years > 10) {
+                message = "بعد " + years + " سنة من الزواج، الطلاق مكلف... لكن ربما تكون السعادة لا تقدر بثمن!";
+            } else {
+                message = "الطلاق رخيص نسبياً... لكن لا تزال العلاقة الزوجية أرخص على الأرجح!";
+            }
+            
+            document.getElementById('funny-message').textContent = message;
+            document.getElementById('result').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
